@@ -334,7 +334,7 @@
   ],
   "unvalidated_physical_parts": [
     "genuine DMS-MG90 horn screw-hole pattern and shaft axial clearance (printed blank Ø12)",
-    "actual servo ear thickness ≈2.5 mm only estimated; M2 pilot boss engagement, servo-ear screw head diameter and under-head length unknown; no spring clip in ",
+    "actual servo ear thickness ≈2.5 mm only estimated; M2 pilot boss engagement, servo-ear screw head diameter and under-head length unknown; no spring clip in the current servo cradle",
     "SAS308 detector and magnet mounting-hole pattern",
     "Wio/XIAO strap pressure on PCB SMD and USB/868MHz antenna clearance",
     "true garage transmitter enclosure and cable strain relief",

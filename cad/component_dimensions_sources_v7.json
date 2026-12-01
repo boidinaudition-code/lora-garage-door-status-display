@@ -3,11 +3,11 @@
   "reviewed_on": "2026-11-22",
   "units": "mm",
   "status_codes": {
-    "manufacturer_drawing": "plan cote constructeur pour la reference exacte",
-    "manufacturer_published": "cote fabricant/fiche fournisseur identifiee (pas mesure sur exemplaire)",
-    "reference_3d": "boite englobante d'un STEP tiers; variante non garantie",
+    "manufacturer_drawing": "Manufacturer dimensioned drawing for the exact part reference",
+    "manufacturer_published": "Identified manufacturer/supplier published dimension (not measured on a physical sample)",
+    "reference_3d": "Third-party STEP bounding box; exact variant is not guaranteed",
     "package_family": "Package-family drawing; manufacturer/batch is not guaranteed",
-    "unknown": "non publie pour la reference ou non defini (mesurer)"
+    "unknown": "Not published for this reference or undefined (measurement required)"
   },
   "parts": [
     {
@@ -125,7 +125,7 @@
         "onsemi_lead_min_length_K": 12.7
       },
       "source": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
-      "notes": "Le fabricant du BC547B vendu par Gotronic n'est pas garanti onsemi. Les dimensions sont du package TO-92 onsemi case 29-11, pas du STEP tiers."
+      "notes": "The BC547B sold by Gotronic is not guaranteed to be manufactured by onsemi. Dimensions refer to the onsemi TO-92 case 29-11 package, not the third-party STEP."
     },
     {
       "id": "R1",
@@ -215,7 +215,7 @@
         "lead_square_width_tolerance": 0.05
       },
       "source": "https://www.gotronic.fr/art-led-5-mm-l7113nc-2086.htm",
-      "notes": "Orange LED dimensions provided by user on 2026-11-23: 5.0mm body, Ø5.9 flange, 8.6mm dome-front-to-rear flange, maximum flange thickness 1.0mm, leads pitch 2.54mm, leads length 27mm minimum and square0.5±0.05. Applied to orange LED , not to unmeasured WHITE WCS101. Confirm actual delivered orange part corresponds to supplied drawing.",
+      "notes": "Orange LED dimensions provided by user on 2026-11-23: 5.0mm body, Ø5.9 flange, 8.6mm dome-front-to-rear flange, maximum flange thickness 1.0mm, leads pitch 2.54mm, leads length 27mm minimum and square0.5±0.05. Applied to the orange LED, not to unmeasured WHITE WCS101. Confirm actual delivered orange part corresponds to supplied drawing.",
       "supplemental_drawing_source": "dimensioned engineering drawing supplied by user in chat 2026-11-23"
     },
     {
@@ -255,7 +255,7 @@
         "ipex_connector_clearance": null
       },
       "source": "https://wiki.seeedstudio.com/wio_sx1262_and_xiao_esp32s3_kit_with_3dprinted_enclosure_introduction_and_assembly_guide/",
-      "notes": "Seeed diffuse un fichier 3D pour Wio-SX1262; cote de boite du STEP fourni par l'utilisateur, NON une cote nominale constructeur de carte seule."
+      "notes": "Seeed publishes a 3D file for Wio-SX1262; this bounding-box dimension comes from the user-supplied STEP, NOT a manufacturer nominal dimension of the board alone."
     },
     {
       "id": "RF_STACK",
@@ -285,7 +285,7 @@
         "coax_bend_radius": null
       },
       "source": null,
-      "notes": "Reference exacte non figee dans la BOM: impossible d'affirmer un encombrement mecanique."
+      "notes": "The exact part reference is not fixed in the BOM; no mechanical envelope can be asserted."
     },
     {
       "id": "PERFBOARD",
@@ -305,7 +305,7 @@
         ]
       },
       "source": "https://www.gotronic.fr/art-plaque-d-essais-bcs050-6931.htm",
-      "notes": "La decoupe 30x25 est un choix de CAO, pas une caracteristique fournisseur."
+      "notes": "The 30x25 cut size is a CAD design choice, not a supplier specification."
     },
     {
       "id": "SERVO_M2",
@@ -332,7 +332,7 @@
         "head_thickness": null
       },
       "source": "https://www.gotronic.fr/cat-colliers-de-serrage-1330.htm",
-      "notes": "Largeur et longueur nominales seulement; tête et rayon de courbure a verifier."
+      "notes": "Nominal width and length only; verify the head dimensions and bend radius."
     },
     {
       "id": "USB_POWER",

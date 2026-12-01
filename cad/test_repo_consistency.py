@@ -131,6 +131,7 @@ assert m["design"]["cable_riser_internal_rear_covered_straight_channel"] is True
 assert b["cad"]["usb_c_49067_socket_face_position_confirmed"] is False
 assert b["cad"]["usb_c_49067_CC_populated_confirmed"] is None
 assert b["cad"]["usb_c_old_low_power_exit_replaced"] is True
+assert "3V3 ONLY logic" in b["cad"]["usb_c_power_connection"]
 assert b["cad"]["servo_mount_screw_head_diameter_mm"] is None
 assert b["cad"]["servo_mount_screw_under_head_length_mm"] is None
 assert b["cad"]["servo_official_oriented_xyz_mm"] == m["design"]["servo_official_oriented_xyz_mm"]

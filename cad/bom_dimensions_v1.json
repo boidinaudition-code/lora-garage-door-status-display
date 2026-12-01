@@ -553,7 +553,7 @@
     ],
     "usb_c_rear_aperture_z0_mm": 9.45,
     "usb_c_old_low_power_exit_replaced": true,
-    "usb_c_power_connection": "5V/GND input > separate power bus > XIAO 5V/VBUS & GND, servo V+ & GND, 470uF + to 5V/- to GND, R1 supply 5V; servo PWM D6. 3ONLY logic, no buck/boost.",
+    "usb_c_power_connection": "5V/GND input > separate power bus > XIAO 5V/VBUS & GND, servo V+ & GND, 470uF + to 5V/- to GND, R1 supply 5V; servo PWM D6. 3V3 ONLY logic, no buck/boost.",
     "usb_c_secondary_usb_c_programming_warning": "external 5V on XIAO VBUS and concurrent USB data port power may backfeed; disconnect external 5V before programming or isolate source.",
     "usb_c_CC1_CC2_Rd_kohm_each_if_not_present": 5.1,
     "usb_c_49067_CC_populated_confirmed": null,

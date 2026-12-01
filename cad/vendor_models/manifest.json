@@ -2,7 +2,7 @@
   "version": "V15",
   "unit": "mm",
   "date": "2026-11-23",
-  "source": "quatre archives ZIP fournies par utilisateur (modeles tiers ; verifier licences avant diffusion)",
+  "source": "Four ZIP archives supplied by the user (third-party models; verify licenses before redistribution)",
   "note": "Original STEP files were owner-supplied. Four losslessly encoded BREP models are committed in cad/refs and automatically decoded. Third-party public redistribution rights remain undocumented; preserve provenance and obtain permission.",
   "components": [
     {
