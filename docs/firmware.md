@@ -4,7 +4,7 @@
 
 ## Build without hardware
 
-Use CPython **3.11** and the pinned [requirements](../requirements.txt). From a clean checkout:
+From a checkout, use CPython **3.11** and the pinned [requirements](../requirements.txt). If you already set up the [CAD environment](printing.md#generate-from-a-clean-checkout), activate that same `.venv` and skip the first three commands:
 
 ```sh
 python3.11 -m venv .venv
@@ -46,4 +46,4 @@ Source of truth is [src/main.cpp](../src/main.cpp), with compile-time role selec
 
 **Index the horn without load** using the [assembly sequence](assembly.md#2-index-the-horn-without-load). A changed endpoint can damage the mechanism if the linkage binds. Measure your linkage and keep firmware/code constants and documents consistent if you modify them. The firmware does not measure servo position, current or an obstacle. Its single-contact default cannot reliably distinguish fully open from stuck midway, disconnected sensor or any other NOT CLOSED condition.
 
-Both nodes use packed eight-byte raw LoRa messages with no authentication/encryption. RX recovery includes an **8 s watchdog**, **80 s silence** reinitialization, **30 s recovery spacing**, **5 s radio-error retry**, **150 s stale** indication. This does not apply to TX's fatal initialization loop; see [protocol and recovery](operation.md).
+For message format, link security, watchdog timing and RX/TX recovery differences, see [operation and protocol](operation.md).

@@ -45,7 +45,7 @@ The generator uses the committed BREP automatically; original owner ZIPs are not
 
 ## No warranty or safety qualification
 
-Materials are provided **as-is, without warranty**, subject to the disclaimers and liability limitations in the applicable license. This is a decorative prototype, **not a safety device**, alarm, obstacle detector or real-door controller. Licensing is not certification of physical fit, electrical safety, radio reliability or secure door status. Follow the [safety limitations](../README.md#power-and-installation-safety).
+Materials are provided **as-is, without warranty**, subject to the disclaimers and liability limitations in the applicable license. This is a decorative prototype, **not a safety device**, alarm, obstacle detector or real-door controller. Licensing is not certification of physical fit, electrical safety, radio reliability or secure door status. Follow the [power and USB safety checks](wiring.md#power-and-usb-c) and [installation precautions](assembly.md#5-wiring-and-checks-before-installation).
 
 ## Contributions
 

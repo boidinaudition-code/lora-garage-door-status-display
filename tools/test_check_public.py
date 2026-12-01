@@ -30,6 +30,27 @@ class PublicChecks(unittest.TestCase):
         self.assertIsNotNone(LEAK.search('/opt/data/private'))
         self.assertIsNone(LEAK.search('No SSID or cloud token is required.'))
 
+    def test_builder_navigation_and_download_instructions(self):
+        root = Path(__file__).resolve().parents[1]
+        readme = (root / 'README.md').read_text()
+        for destination in ('docs/hardware.md', 'docs/printing.md#files-and-downloads',
+                            'docs/printing.md#generate-from-a-clean-checkout',
+                            'docs/assembly.md', 'docs/wiring.md', 'docs/firmware.md',
+                            'docs/operation.md#troubleshooting'):
+            with self.subTest(destination=destination):
+                self.assertIn(f']({destination})', readme)
+                check_link(root / 'README.md', destination, root)
+        printing = (root / 'docs/printing.md').read_text()
+        workflow = (root / '.github/workflows/cad-validation.yml').read_text()
+        self.assertIn('/actions/workflows/cad-validation.yml', printing)
+        self.assertIn('](#generate-from-a-clean-checkout)', printing)
+        self.assertIn('Sign in to GitHub', printing)
+        self.assertIn('30 days', printing)
+        self.assertIn('retention-days: 30', workflow)
+        self.assertIn('`garage-state-clone-cad-step-stl`', printing)
+        self.assertIn('name: garage-state-clone-cad-step-stl', workflow)
+        self.assertIn('branches: [main]', workflow)
+
     def test_project_licenses_and_vendor_exclusions(self):
         root = Path(__file__).resolve().parents[1]
         mit = (root / 'LICENSE').read_text()

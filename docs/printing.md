@@ -2,9 +2,45 @@
 
 [Overview](../README.md) · [Assembly](assembly.md) · [Rights](rights.md)
 
+## Files and downloads
+
+**To print without installing CAD tools:**
+
+1. Open [Actions: Build and validate CAD, firmware and public docs](https://github.com/boidinaudition-code/lora-garage-door-status-display/actions/workflows/cad-validation.yml).
+2. Select a successful **main** run for the source revision you want. On its summary page, scroll to **Artifacts**.
+3. Sign in to GitHub and download **`garage-state-clone-cad-step-stl`**. Extract the ZIP: `stl/` contains the parts, `coupons/` the fit tests and `step/` editable geometry. Do not print the reference assemblies.
+
+Artifacts expire after **30 days** and are not releases. If none is available, [generate the same files locally](#generate-from-a-clean-checkout). Check the run's revision and successful checks as well as the extracted file counts; an artifact's existence alone is not validation. Reference-containing STEP exports have [unresolved third-party redistribution rights](rights.md#third-party-geometry--excluded).
+
+Expect **13 STL**, **16 STEP**, and **4 coupons**. The three extra STEP files are the full reference assembly, structure-only assembly and simplified XIAO. Exact basenames:
+
+- `GarageStateClone_V2_assemblage_STEP_references.step`
+- `GarageStateClone_V2_STRUCTURE_SANS_REFERENCES_ONSHAPE.step`
+- `REF_XIAO_NRF52840_SIMPLIFIE_POUR_ONSHAPE.step`
+
+The `V2` and French names are stable file identifiers, not instructions to build an older design. All outputs come from the selected source revision.
+
+| STL basename (without `.stl`) | Function / starting print orientation |
+|---|---|
+| `01_coque_blanche` | Shell; base down, inspect supports for internal features |
+| `02_socle_noir` | Base; flat underside down |
+| `03_toit_noir_pente` | Removable roof; inspect underside/skirt supports and visible seam finish |
+| `04_porte_noire` | Moving rigid door; broad face down only after checking hinge/disk supports |
+| `05_palier_gauche` | Left bearing; orient to preserve bore and flange |
+| `06_support_servo_step_0p3mm_PROTOTYPE` | Servo cradle; choose orientation for ear pilots and gusset strength |
+| `07_faux_plafond_combles_XIAO` | Attic shelf; plate down, **PETG** for two flexible clips |
+| `09_support_led_blanche` | White LED holder; keep flange cavity and peg detail clear |
+| `10_boite_aux_lettres_noire` | Black mailbox insert; broad face on bed |
+| `11_couvercle_goulotte_arriere` | Removable rear wire-channel cover; broad flat face down |
+| `12_porte_pietonne_noire` | Static pedestrian facade insert; back down |
+| `14_insert_blanc_boite_lettres` | Tiny white mailbox stripe; broad face down |
+| `15_palonnier_rond_D10_hub_D4_P3` | Prototype servo horn; STL is already transformed flat to Z0 |
+
+**Verify exact names against generated outputs**; the [generator](../cad/generate_cad.py) is authoritative. Most STL retain assembly coordinates, not bed-oriented coordinates. There is intentionally no part 08 or 13. Slice parts separately; do not print the reference assembly as one fused object. No certified slicer profile is supplied. PLA can be used for rigid trials; PETG is recommended for flexible retention. Start with conservative layers/walls appropriate to your printer, inspect supports and print coupons before complete parts. The tiny 0.8 mm-high stripe is delicate. Printing tolerances, material creep and strength remain unqualified.
+
 ## Generate from a clean checkout
 
-Use **CPython 3.11**, a virtual environment and the pinned [requirements](../requirements.txt). On Debian/Ubuntu, install Python 3.11 with its venv support and `libgl1` if your runtime lacks `libGL.so.1`. CAD needs CadQuery 2.8.0 and trimesh 4.11.1; numpy and OpenCascade bindings are installed transitively. No proprietary CAD program, owner ZIP or printer-specific software is required to generate files. Other OS/Python combinations are not established by this guide.
+Use **CPython 3.11**, a virtual environment and the pinned [requirements](../requirements.txt). On Debian/Ubuntu, install Python 3.11 with its venv support and `libgl1` if your runtime lacks `libGL.so.1`. CAD needs CadQuery 2.8.0 and trimesh 4.11.1; numpy and OpenCascade bindings are installed transitively. No proprietary CAD program, owner ZIP or printer-specific software is required to generate files. Other OS/Python combinations have not been verified here.
 
 ```sh
 git clone https://github.com/boidinaudition-code/lora-garage-door-status-display.git
@@ -26,34 +62,6 @@ python cad/test_repo_consistency.py
 ```
 
 Run from the repository root. Generation writes ignored files under `cad/stl`, `cad/step`, `cad/coupons` and two runtime JSON reports. Prefer a **fresh checkout**: the generator does not delete obsolete exports. Optional local `cad/refs/*.step` files override the committed BREP; leave them absent for the documented reproducible path. The archive importer is only for owners of matching original archives, not a prerequisite.
-
-### Files and downloads
-
-Generate **13 STL**, **16 STEP**, and **4 coupons**. STL meshes are printable parts; STEP retains editable geometry. The three extra STEP files are the full reference assembly, structure-only assembly and simplified XIAO. Exact basenames:
-
-- `GarageStateClone_V2_assemblage_STEP_references.step`
-- `GarageStateClone_V2_STRUCTURE_SANS_REFERENCES_ONSHAPE.step`
-- `REF_XIAO_NRF52840_SIMPLIFIE_POUR_ONSHAPE.step`
-
-The `V2` and French names are stable file identifiers, **not an obsolete design to build**. All files are generated from the current source. No prebuilt release is promised. After a successful [GitHub Actions workflow](../.github/workflows/cad-validation.yml), its run page provides `garage-state-clone-cad-step-stl` (30-day retention; GitHub login may be required). Check that run's success and file counts; an artifact's existence alone is not validation. Download generation locally if no run artifact is available. Reference-containing exports have [unresolved third-party rights](rights.md).
-
-| STL basename (without `.stl`) | Function / starting print orientation |
-|---|---|
-| `01_coque_blanche` | Shell; base down, inspect supports for internal features |
-| `02_socle_noir` | Base; flat underside down |
-| `03_toit_noir_pente` | Removable roof; inspect underside/skirt supports and visible seam finish |
-| `04_porte_noire` | Moving rigid door; broad face down only after checking hinge/disk supports |
-| `05_palier_gauche` | Left bearing; orient to preserve bore and flange |
-| `06_support_servo_step_0p3mm_PROTOTYPE` | Servo cradle; choose orientation for ear pilots and gusset strength |
-| `07_faux_plafond_combles_XIAO` | Attic shelf; plate down, **PETG** for two flexible clips |
-| `09_support_led_blanche` | White LED holder; keep flange cavity and peg detail clear |
-| `10_boite_aux_lettres_noire` | Black mailbox insert; broad face on bed |
-| `11_couvercle_goulotte_arriere` | Removable rear wire-channel cover; broad flat face down |
-| `12_porte_pietonne_noire` | Static pedestrian facade insert; back down |
-| `14_insert_blanc_boite_lettres` | Tiny white mailbox stripe; broad face down |
-| `15_palonnier_rond_D10_hub_D4_P3` | Prototype servo horn; STL is already transformed flat to Z0 |
-
-**Verify exact names against generated outputs**; the [generator](../cad/generate_cad.py) is authoritative. Most STL retain assembly coordinates, not bed-oriented coordinates. There is intentionally no part 08 or 13. Slice parts separately; do not print the reference assembly as one fused object. No certified slicer profile is supplied. PLA can be used for rigid trials; PETG is recommended for flexible retention. Start with conservative layers/walls appropriate to your printer, inspect supports and print coupons before complete parts. The tiny 0.8 mm-high stripe is delicate. Printing tolerances, material creep and strength remain unqualified.
 
 ## Fit coupons
 

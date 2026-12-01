@@ -1,12 +1,6 @@
 # Parametric CAD
 
-Start with the complete [CAD/printing and reproduction guide](../docs/printing.md), then [assembly](../docs/assembly.md). Run commands from the repository root.
-
-```sh
-python -m pip install -r requirements.txt
-python cad/generate_cad.py
-python cad/generate_fit_coupons.py
-```
+Start with [printable downloads](../docs/printing.md#files-and-downloads) or the [local generation and validation sequence](../docs/printing.md#generate-from-a-clean-checkout), then [assembly](../docs/assembly.md). The printing guide is the canonical setup and command reference.
 
 CPython 3.11; CadQuery 2.8.0 and trimesh 4.11.1. Outputs: **13 STL**, **16 STEP**, **4 coupons** in ignored generated directories. Source dimensions and tests are authoritative, not historical revision labels in filenames. Shell nominal footprint **105.6 × 85 mm**, door55 mm; **all dimensions and unresolved fits** are described in the guide. Digital validation is not physical qualification.
 
