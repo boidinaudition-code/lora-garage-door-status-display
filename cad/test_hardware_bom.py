@@ -11,15 +11,15 @@ from pathlib import Path
 root=Path(__file__).resolve().parent
 p=json.loads((root/"hardware_bom_v5.json").read_text(encoding="utf-8"))
 b=json.loads((root/"bom_dimensions_v1.json").read_text(encoding="utf-8"))
-docs=(root.parent/"docs/BOM_V1_VERIFIEE.md").read_text(encoding="utf-8")
-hard=(root.parent/"docs/QUINCAILLERIE_MONTAGE_V5.md").read_text(encoding="utf-8")
+docs=(root.parent/"docs/hardware.md").read_text(encoding="utf-8")
+hard=(root.parent/"docs/hardware.md").read_text(encoding="utf-8")
 assert p["schema"]=="GarageStateClone-hardware-BOM-v5.1"
 assert p["currency"]=="EUR"
 core=p["core_electronics"]
 assert len(core)==len({r["id"] for r in core})==10
 total=sum((Decimal(x["pack_price_eur"]) for x in core),Decimal("0"))
 assert total==Decimal(p["core_total_eur"])==Decimal("23.43"),total
-assert "23,43 €" in docs and "3,90 €" in docs
+assert "23.43" in docs and "3.90" in docs
 assert "25,48" not in docs and "5,95" not in docs
 assert b["system_state"]["sensor_count"]==1
 assert {r["id"]:r["quantity_mounted"] for r in core}["SAS308"]==1
@@ -46,9 +46,9 @@ for row in p["hardware_candidates"]:
         assert Decimal(row["pack_price_eur"])>0
     else:
         assert row["status"]=="measure" and row["pack_price_eur"] is None
-assert "boîtier émetteur" in hard
-assert "3,90 €" in hard
-assert "tourillon" in hard.lower()
+assert "TX enclosure" in hard
+assert "3.90" in hard
+assert "hinge pin" in hard.lower()
 servo=next(x for x in core if x["id"]=="DMS-MG90")
 assert "servo fastening hardware" in servo["includes"]
 assert "LEFT_HINGE_PIN" in {x["id"] for x in p["existing_not_rebuy"]}

@@ -101,10 +101,6 @@ assert b["cad"]["roof_side_flashings_count"] == m["design"]["roof_side_flashing_
 assert b["cad"]["roof_side_flashings_rise_mm"] == m["design"]["roof_side_flashing_rise_mm"] == 0.55
 assert b["cad"]["roof_front_drip_depth_height_mm"] == m["design"]["roof_front_drip_depth_height_mm"] == [0.55,0.7]
 assert b["cad"]["mailbox_white_inlay_part"] == m["design"]["mailbox_white_rectangle_inlay_part"] == "14_insert_blanc_boite_lettres"
-assert all(k in read.lower() for k in ("interphone supprimé", "porte piétonne", "rectangle blanc", "larmier"))
-assert "17 mm" in read and "5 mm" in read
-assert "docs/FACADE_REFERENCE_PORTE_INTERPHONE_V15.md" in read
-assert (root/"docs/FACADE_REFERENCE_PORTE_INTERPHONE_V15.md").is_file()
 assert b["cad"]["internal_cable_riser_lips_z_mm"] == []
 assert b["cad"]["internal_cable_riser_lips_count"] == m["design"]["cable_riser_lip_count"] == 0
 assert b["cad"]["internal_cable_riser_cap_part_name"] == m["design"]["cable_riser_cover_part_name"] == "11_couvercle_goulotte_arriere"
@@ -120,20 +116,7 @@ assert b["cad"]["white_led_upper_lead_exit_d_mm"] == m["design"]["white_led_lead
 assert b["cad"]["white_led_retention_stop_z_mm"] == m["design"]["white_led_holder_stop_z_mm"] == 45.2
 assert b["cad"]["white_led_source_match_actual_BOM_part_confirmed"] is False
 assert m["design"]["white_led_drawing_not_guaranteed_same_as_WCS101"] is True
-assert "bac acier" in read.lower() and "boîte aux lettres" in read.lower()
-assert "docs/PROFONDEUR_LED_V12.md" not in read, "main README only current V14"
-assert "docs/FIXATIONS_COMBLES_GOULOTTE_LED_V14.md" in read
-assert (root/"docs/FIXATIONS_COMBLES_GOULOTTE_LED_V14.md").is_file()
-assert (root/"docs/SERVO_DMS_MG90_PALONNIERS_V13.md").is_file()
-assert (root/"docs/PROFONDEUR_LED_V12.md").is_file()
-assert "4 clips" in read and "aucun œillet" in read.lower()
-assert "2 clips" in read and "PETG" in read and "couvercle" in read
-assert "5 mm" in read and "Ø5,9" in read
 # Single-version README: no old version sections or old garage depth.
-assert "V13" not in read and "V12" not in read and "V11" not in read and "V10" not in read and "V9" not in read
-assert "105,6 × 100" not in read
-assert "100 × 42" not in read
-assert "13 STL" in cadread and "16 STEP" in cadread
 assert b["cad"]["usb_c_breakout_published_lwh_mm"] == m["design"]["usb_c_breakout_vendor_lwh_mm"] == [21,15,4.5]
 assert b["cad"]["usb_c_carrier_integrated_into"] == "02_socle_noir"
 assert b["cad"]["usb_c_rear_aperture_wh_mm"] == m["design"]["usb_c_rear_slot_wh_mm"] == [10,4.2]
@@ -145,16 +128,9 @@ assert m["design"]["upper_rear_attic_external_hole_removed"] is True
 assert b["cad"]["internal_cable_riser_lips_z_mm"] == []
 assert m["design"]["cable_riser_lip_count"] == 0
 assert m["design"]["cable_riser_internal_rear_covered_straight_channel"] is True
-assert "bandeau" in read.lower() and "goulotte" in read.lower()
-assert "10 × 4,2" in read
-assert "7 × 7" in read
 assert b["cad"]["usb_c_49067_socket_face_position_confirmed"] is False
 assert b["cad"]["usb_c_49067_CC_populated_confirmed"] is None
 assert b["cad"]["usb_c_old_low_power_exit_replaced"] is True
-assert "49067" in read and "5,1 kΩ" in read
-assert "docs/ALIMENTATION_USB_C_V8.md" not in read, "README must only show current V14"
-assert (root/"docs/ALIMENTATION_USB_C_V8.md").is_file()
-assert "USB-C" in (root/"docs/ALIMENTATION_USB_C_V8.md").read_text(encoding="utf-8")
 assert b["cad"]["servo_mount_screw_head_diameter_mm"] is None
 assert b["cad"]["servo_mount_screw_under_head_length_mm"] is None
 assert b["cad"]["servo_official_oriented_xyz_mm"] == m["design"]["servo_official_oriented_xyz_mm"]
@@ -168,7 +144,6 @@ assert b["cad"]["custom_horn_socket_d_depth_mm"] == m["design"]["custom_horn_soc
 assert b["cad"]["custom_horn_disc_d_mm"] == m["design"]["custom_horn_disc_d_mm"] == 10.
 assert b["cad"]["custom_horn_hub_d_mm"] == m["design"]["custom_horn_hub_d_mm"] == 7.
 assert b["cad"]["custom_horn_disc_total_t_mm"] == m["design"]["custom_horn_disc_total_t_mm"] == [2.2,5.2]
-assert "15_palonnier_rond_D10_hub_D4_P3" in s and "15_palonnier_rond_D10_hub_D4_P3" in read
 assert hardware["core_total_eur"] == "23.43"
 assert b["system_state"]["sensor_count"] == 1
 assert "OPEN_SENSOR_PRESENT=0" in platform
@@ -194,9 +169,6 @@ close_ms = receiver_constant("CLOSE_TRAVEL_MS")
 assert (closed, opened) == (90, 0), ("Servo calibration", closed, opened)
 assert abs(opened - closed) == 90
 assert (open_ms, close_ms) == (5000, 5000), ("Travel duration in ms", open_ms, close_ms)
-assert f"{closed}° fermé et {opened}° ouvert" in read
-assert f"{open_ms // 1000} s de {closed}° à {opened}°" in read
-assert f"La fermeture complète est également commandée en **{close_ms // 1000} s**" in read
 assert "case STATE_MIDDLE: nextTarget = ANGLE_OPEN;" in receiver
 assert "targetAngle == ANGLE_OPEN" in receiver
 assert " / FULL_TRAVEL_DEG;" in receiver
@@ -211,22 +183,41 @@ assert "digitalRead(PIN_LORA_DIO1) == HIGH" in receiver
 assert "Serial.dtr()" in receiver and "Serial.availableForWrite()" in receiver
 assert "fatalRadio(" not in receiver
 assert "feedReceiverWatchdog();" in receiver.split("void loop() {", 1)[1]
-for marker in ("V15", "105,6 × 85", "55 mm", "62 / 78", "2,4", "0,30",
-               "PETG", "GTG502WWC", "couvercle", "2 clips", "4 coupons",
-               "goussets", "6 mm", "29 mm", "4 coupons",
-               "Ø12", "Ø2,3", "Ø1,7", "0 à 90°", "LoRa", "25 × 2,4",
-               "Ø5,9", "2,54", "29 ± 0,5", "49067", "SAS308"):
-    assert marker in read, ("README missing",marker)
-assert "V15" in cadread and "4 coupons" in cadread
-assert "105,6 × 85" in cadread
-assert "V13" not in cadread and "V12" not in cadread and "V11" not in cadread and "V10" not in cadread and "V9" not in cadread
-assert "Ø3,2" in read and "Ø3,8" in read
-# Older docs remain archived in the repo; README presents the current V15.
-assert "docs/FIXATIONS_COMBLES_GOULOTTE_LED_V14.md" in cadread
-assert (root/"docs/PROFONDEUR_LED_V12.md").is_file()
+# Historical documents are removed; the four original BREP models remain.
 assert len(list((root/"cad/refs").glob("*.brep.z.b64"))) == 4
-# Explicit non-certified assembly claims in canonical docs
-for token in ("palonnier", "non", "tester"):
-    assert token in read.lower()
-assert "boîtier" in read.lower() and "SAS308" in read
-print("PASS cross-check V15 revision: 5mm mailbox gaps and 17mm pedestrian door, intercom absent, 13 STL/16 STEP, inverted 90-degree servo stroke, 5s each way")
+assert "15_palonnier_rond_D10_hub_D4_P3" in s
+
+
+# Public claims live in the appropriate English guide, not a version archive.
+printing=(root/"docs/printing.md").read_text()
+operation=(root/"docs/operation.md").read_text()
+wiring=(root/"docs/wiring.md").read_text()
+assembly=(root/"docs/assembly.md").read_text()
+for name in ("hardware", "wiring", "printing", "assembly", "firmware", "operation", "gallery", "rights"):
+    assert (root/f"docs/{name}.md").is_file()
+    assert f"docs/{name}.md" in read
+assert not list((root/"docs").glob("*_V*.md"))
+for marker in ("105.6 × 85", "55 × 41.4 × 2.4", "0.30 per face", "62 / 78", "29 mm", "16.00 mm", "Ø3.2", "Ø3.8", "Ø2.3", "Ø1.7", "Ø12", "2 clips", "4 clips", "13 STL", "16 STEP", "4 coupons", "GTG502WWC", "Ø5.9", "2.54", "29 ± 0.5", "49067", "10 × 4.2", "7 × 7", "17 mm", "white rectangle", "Intercom removed", "15_palonnier_rond_D10_hub_D4_P3"):
+    assert marker in printing, ("CAD guide missing",marker)
+for marker in ("5 s", "90°", "0°", "8 s", "80 s", "30 s", "5 s", "150 s", "no authentication", "estimated"):
+    assert marker in operation.lower() or marker in read.lower(), marker
+for marker in ("5.1 kΩ", "CC1", "CC2", "100 kΩ", "4.7 kΩ", "680 Ω", "330 Ω", "Never configure D0 OUTPUT HIGH"):
+    assert marker in wiring, marker
+assert "unloaded" in assembly and "no modeled spline" in assembly
+assert "SAS308" in read and "not a safety" in read.lower()
+assert "no project license" in (root/"docs/rights.md").read_text().lower()
+# Keep documented filenames tied to executable generator, without importing CAD.
+import ast
+module = ast.parse(s)
+printable_node = next(n.value for n in module.body if isinstance(n, ast.Assign)
+                      and any(isinstance(t, ast.Name) and t.id == "PRINTABLE" for t in n.targets))
+assert isinstance(printable_node, ast.Dict)
+assert len(printable_node.keys) == 13
+for key in printable_node.keys:
+    assert isinstance(key, ast.Constant)
+    assert key.value in printing, ("Missing printable filename", key.value)
+for pointer in (b["cad"]["technical_dimension_document"],):
+    assert (root/pointer).is_file()
+assert not re.search(r"^#{1,6} .*\bV(?:1[0-5]|[1-9])\b", read, re.MULTILINE)
+assert "13 STL" in cadread and "16 STEP" in cadread and "4 coupons" in cadread
+print("PASS geometry/data/firmware invariants and current English public guides; no hardware qualification")

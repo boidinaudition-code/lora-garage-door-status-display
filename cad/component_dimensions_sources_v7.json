@@ -6,7 +6,7 @@
     "manufacturer_drawing": "plan cote constructeur pour la reference exacte",
     "manufacturer_published": "cote fabricant/fiche fournisseur identifiee (pas mesure sur exemplaire)",
     "reference_3d": "boite englobante d'un STEP tiers; variante non garantie",
-    "package_family": "plan de famille/boitier; marque/lot non garanti",
+    "package_family": "Package-family drawing; manufacturer/batch is not guaranteed",
     "unknown": "non publie pour la reference ou non defini (mesurer)"
   },
   "parts": [
@@ -28,7 +28,7 @@
         "magnet_fixing_hole_pitch": null
       },
       "source": "https://www.gotronic.fr/art-contact-magnetique-miniature-sas308-12751.htm",
-      "notes": "Le vendeur indique une fixation par vis non fournies; ni aimant ni entraxe de trous publiés."
+      "notes": "Seller specifies screw mounting, screws not supplied. Magnet dimensions and mounting-hole pitch are unpublished."
     },
     {
       "id": "M1",
@@ -85,7 +85,7 @@
         "shaft spline/central screw interface",
         "actual production tolerance"
       ],
-      "notes": "Cotes lues sur plan officiel Gotronic (3 vues), contrairement au MG90-A STEP tiers. Le dessin cote des lumières ouvertes Ø2; ne pas supposer des trous fermes. La cotation Ø3/Ø5 est celle des fonctions circulaires du dessin, pas des cannelures documentees. Additional documentation supplied 2026-11-22: lug underside is dimensioned 16.00 mm above servo base. 2.5 / 4 / 8 mm are APPROXIMATIONS only, not hard CAD constraints; horn and mounting screw measurements unknown. V13 cradle ear Z pilots now derived from shaft offset 6mm from 23mm case near end + centered 5mm ear margin=11mm near ear offset, ear 33mm notch pitch29 -> pivot-20 and pivot+9. 2 rear spine gussets, service notch, conical pilot starts. Photograph does not supply exact round-horn hole spacing or screws.",
+      "notes": "Official Gotronic three-view drawing, not generic MG90-A STEP. Open Ø2 notches, not closed holes. Ø3/Ø5 circular features are not documented splines. Ear underside 16.00mm above base. Visual 2.5/4/8mm estimates do not drive tight geometry. Shaft6mm from 23mm case end, near-ear offset11mm, ear span33mm/pitch29mm. Two gussets, service notch and pilot lead-ins. Horn hole spacing, screw dimensions and torque fit remain unmeasured.",
       "visual_estimates_from_drawing_mm": {
         "lug_thickness": 2.5,
         "lug_top_to_flat_case_top": 4,
@@ -111,7 +111,7 @@
         "pin_pitch": 5
       },
       "source": "https://www.gotronic.fr/art-condensateur-radial-470uf-16v-3386.htm",
-      "notes": "Gotronic avertit que ces cotes varient selon approvisionnement; marge de service et vérification du lot obligatoires."
+      "notes": "Supplier warns dimensions can vary by source; provide service clearance and check actual batch."
     },
     {
       "id": "Q1",
@@ -137,7 +137,7 @@
         "body_diameter": 2.5
       },
       "source": "https://www.gotronic.fr/art-5-resistances-1-2w-330-8486-2653.htm",
-      "notes": "Les fils et l'entraxe soudé ne sont pas cotes."
+      "notes": "Wire length and installed soldered lead pitch are not dimensioned."
     },
     {
       "id": "R2",
@@ -149,7 +149,7 @@
         "body_diameter": 2.5
       },
       "source": "https://www.gotronic.fr/art-5-resistances-1-2w-4-7-k-8486-2667.htm",
-      "notes": "Les fils et l'entraxe soudé ne sont pas cotes."
+      "notes": "Wire length and installed soldered lead pitch are not dimensioned."
     },
     {
       "id": "R3",
@@ -161,7 +161,7 @@
         "body_diameter": 2.5
       },
       "source": "https://www.gotronic.fr/art-5-resistances-1-2w-100-k-8486-2681.htm",
-      "notes": "Les fils et l'entraxe soudé ne sont pas cotes."
+      "notes": "Wire length and installed soldered lead pitch are not dimensioned."
     },
     {
       "id": "R4",
@@ -173,7 +173,7 @@
         "body_diameter": 2.5
       },
       "source": "https://www.gotronic.fr/art-5-resistances-1-2w-680-8486-2657.htm",
-      "notes": "Les fils et l'entraxe soudé ne sont pas cotes."
+      "notes": "Wire length and installed soldered lead pitch are not dimensioned."
     },
     {
       "id": "LED1",
@@ -215,7 +215,7 @@
         "lead_square_width_tolerance": 0.05
       },
       "source": "https://www.gotronic.fr/art-led-5-mm-l7113nc-2086.htm",
-      "notes": "Orange LED dimensions provided by user on 2026-11-23: 5.0mm body, Ø5.9 flange, 8.6mm dome-front-to-rear flange, maximum flange thickness 1.0mm, leads pitch 2.54mm, leads length 27mm minimum and square0.5±0.05. Applied to orange LED V12, not to unmeasured WHITE WCS101. Confirm actual delivered orange part corresponds to supplied drawing.",
+      "notes": "Orange LED dimensions provided by user on 2026-11-23: 5.0mm body, Ø5.9 flange, 8.6mm dome-front-to-rear flange, maximum flange thickness 1.0mm, leads pitch 2.54mm, leads length 27mm minimum and square0.5±0.05. Applied to orange LED , not to unmeasured WHITE WCS101. Confirm actual delivered orange part corresponds to supplied drawing.",
       "supplemental_drawing_source": "dimensioned engineering drawing supplied by user in chat 2026-11-23"
     },
     {
@@ -237,7 +237,7 @@
         4.46,
         17.78
       ],
-      "notes": "Le DXF officiel est proposé par Seeed mais ses trous/pads ne sont pas extraits dans cet inventaire. Le modèle tiers 3D ne garantit pas les composants du lot."
+      "notes": "Official DXF is identified but not decoded for holes/pads in this inventory. Third-party 3D geometry does not guarantee delivered components."
     },
     {
       "id": "WIO",
@@ -272,7 +272,7 @@
         "antenna_and_cable": null
       },
       "source": "https://wiki.seeedstudio.com/xiao_nrf52840%26_wio_SX1262_kit_for_meshtastic/",
-      "notes": "Seeed exprime 8x22x23 mm sans repère d'axes. L'antenne, le faisceau USB et la prise ne sont pas cotes dans cette enveloppe."
+      "notes": "Seeed gives 8x22x23mm without an axis convention. Antenna, USB cable and plug are not dimensioned by this envelope."
     },
     {
       "id": "ANT",
@@ -319,7 +319,7 @@
         "head_angle": null
       },
       "source": "https://www.gotronic.fr/cat-visserie-685.htm",
-      "notes": "La tête Ø4,2 et la fraisure 1,2 mm sont des cotes CAO d'essai, pas une mesure fabricant de la référence 11636."
+      "notes": "Ø4.2 head and1.2mm countersink are trial CAD dimensions, not manufacturer measurements of11636."
     },
     {
       "id": "PCB_TIE",
@@ -345,7 +345,7 @@
         "splitter_actual_lwh": null
       },
       "source": null,
-      "notes": "Aucune marque/modele de fiche et cable definie. L'alimentation secteur reste externe a la miniature; passage arriere 16x9 doit etre eprouve."
+      "notes": "No plug/cable variant defined. Mains supply remains external. Rear10x4.2mm USB aperture is provisional; measure actual plug and breakout."
     },
     {
       "id": "SENSOR_FIXINGS",
@@ -358,7 +358,7 @@
         "mounting_surface": null
       },
       "source": null,
-      "notes": "Mesurer aimant et points de fixation; aucune perforation des rails/sécurités du vrai garage."
+      "notes": "Measure magnet and mounting positions; do not drill real-door tracks or safety devices."
     },
     {
       "id": "USB_C_BREAKOUT",
@@ -376,7 +376,7 @@
         "mounting_hole_centres": null,
         "cc1_cc2_rds_factory_fitted": null
       },
-      "notes": "Gotronic 49067 seller datasheet only published overall size 21x15x4.5 and pad pitch 2.54. CAD Y-long / X-wide / Z-thick proxy with rearward USB service aperture 13x8, base-integral carrier and strap tunnels; the board, plug face and pinout to verify before printing final. The 5A/20V quoted are component maxima, not proof of negotiated USB-PD or deliverable load at any plug."
+      "notes": "Gotronic49067 published envelope21x15x4.5mm and pad pitch2.54mm. Integral carrier and provisional rear10x4.2mm aperture; measure socket/plug and inspect CC resistors. Component maximum ratings do not prove PD negotiation or usable current."
     },
     {
       "id": "SC02_254",
@@ -465,13 +465,13 @@
     "usb_c_carrier_base_integral": true,
     "usb_c_carrier_top_z_mm": 9,
     "usb_c_strap_tunnel_ys_mm": [
-      79,
-      89.5
+      64,
+      74.5
     ],
     "usb_c_socket_offsets_and_pcb_holes_unconfirmed": true,
     "usb_c_Rd_configuration_unverified": true,
-    "usb_c_wiring_document": "docs/ALIMENTATION_USB_C_V8.md",
-    "current_cad_revision": "V14 105.6x85, two Wio PETG side clips, removable slide-on covered straight rear cable channel, GTG502WWC white LED socket",
+    "usb_c_wiring_document": "docs/wiring.md",
+    "current_cad_revision": "Current 105.6x85 shell, two PETG Wio clips, straight covered rear channel, GTG502WWC reference LED socket, static facade;13STL16STEP4coupons",
     "usb_c_port_cut_provisional": true,
     "orange_led_published_drawing_transcribed_mm": {
       "body_d": 5,

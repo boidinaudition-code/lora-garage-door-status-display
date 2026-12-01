@@ -10,7 +10,7 @@ from pathlib import Path
 base = Path(__file__).resolve().parent
 catalog = json.loads((base / "component_dimensions_sources_v7.json").read_text(encoding="utf-8"))
 bom = json.loads((base / "bom_dimensions_v1.json").read_text(encoding="utf-8"))
-docs = (base.parent / "docs" / "FICHES_COTEES_COMPOSANTS_V7.md").read_text(encoding="utf-8")
+docs = (base.parent / "docs" / "printing.md").read_text(encoding="utf-8")
 
 assert catalog["units"] == bom["units"] == "mm"
 parts = catalog["parts"]
@@ -85,7 +85,7 @@ assert bom["cad"]["servo_lug_mount_axial_clearance_mm"] == 0.30
 assert bom["cad"]["servo_mount_screw_head_diameter_mm"] is None
 assert bom["cad"]["servo_mount_screw_under_head_length_mm"] is None
 assert bom["cad"]["servo_horn_mounted_face_to_outer_face_mm"] is None
-assert "16,00" in docs and "provisoire" in docs.lower()
+assert "16.00" in docs and "provisional" in docs.lower()
 assert not bom["cad"]["servo_horn_physical_verified"]
 
 white = by_id["LED1"]
@@ -118,7 +118,7 @@ assert by_id["LED1"]["dimensions"]["body_length"] == 8.6
 assert by_id["S1"]["dimensions"]["magnet_lwh"] is None
 assert by_id["ANT"]["dimensions"]["antenna_body"] is None
 assert by_id["MCU"]["manufacturer_2d_dxf_archive"].endswith(".zip")
-assert "non décodé" in docs
+assert "not decoded" in docs
 usb=by_id["USB_C_BREAKOUT"]
 assert usb["dimensions"]["overall_length"] == 21
 assert usb["dimensions"]["overall_width"] == 15

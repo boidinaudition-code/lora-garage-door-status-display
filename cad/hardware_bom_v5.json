@@ -1,7 +1,7 @@
 {
   "schema": "GarageStateClone-hardware-BOM-v5.1",
   "review_date": "2026-11-22",
-  "cad_version": "V8 additive USB-C 49067 / parallel 5V distributor (servo support V7 retained)",
+  "cad_version": "Current USB-C49067 parallel5V bus, two Wio side clips, covered rear channel, prototype horn",
   "currency": "EUR",
   "status_convention": {
     "confirmed": "reference and characteristics checked, required if not already owned",
@@ -134,7 +134,7 @@
     {
       "id": "ROOF_BASE_ATTIC_RETENTION",
       "qty": 3,
-      "name": "CAD V5 press fit roof/base/false ceiling, no default screws",
+      "name": "CAD press fit roof/base/false ceiling, no default screws",
       "status": "supplied",
       "provided_by": "cad/generate_cad.py"
     }
@@ -259,7 +259,7 @@
       "status": "measure",
       "qty_to_mount": 1,
       "url": null,
-      "note": "V6 two 3.2×4.2 strap slots and four low support pads now drawn, but use soft insulation and test USB/antenna; do not clamp connector/PCB"
+      "note": "Two PETG side clips, two3.2x4.2 backup tie slots and four pads; check SMD/USB/antenna clearance and actual board fit."
     },
     {
       "id": "SERVO_DOOR_COUPLER",
@@ -269,7 +269,7 @@
       "status": "measure",
       "qty_to_mount": 1,
       "url": null,
-      "note": "V6 door-side disc Ø12 is modeled but un-drilled for genuine horn; face 2.2mm from STEP shaft tip; exact horn fixing hardware unknown"
+      "note": "Door-side Ø12 blank plus smooth-bore Ø4x3 prototype horn exist. No validated splines or torque retention. Disk-face gap2.2mm; inspect actual central screw and attachment."
     },
     {
       "id": "USB_STRAIN_RELIEF",
@@ -279,7 +279,7 @@
       "status": "measure",
       "qty_to_mount": 2,
       "url": null,
-      "note": "rear upper slot 16x9 mm has no strain-relief feature in CAD"
+      "note": "No qualified cable strain relief; rear10x4.2mm opening is a provisional USB socket aperture, not a cable clamp."
     },
     {
       "id": "USB_C_BREAKOUT",
@@ -333,15 +333,15 @@
     "shipping"
   ],
   "unvalidated_physical_parts": [
-    "genuine DMS-MG90 horn screw-hole pattern and shaft axial clearance (V6 printed blank Ø12)",
-    "actual servo ear thickness ≈2.5 mm only estimated; M2 pilot boss engagement, servo-ear screw head diameter and under-head length unknown; no spring clip in V7",
+    "genuine DMS-MG90 horn screw-hole pattern and shaft axial clearance (printed blank Ø12)",
+    "actual servo ear thickness ≈2.5 mm only estimated; M2 pilot boss engagement, servo-ear screw head diameter and under-head length unknown; no spring clip in ",
     "SAS308 detector and magnet mounting-hole pattern",
     "Wio/XIAO strap pressure on PCB SMD and USB/868MHz antenna clearance",
     "true garage transmitter enclosure and cable strain relief",
     "actual Gotronic 49067 USB-C female location/connector nose position relative to 21x15x4.5 board; whether CC1/CC2 Rd resistors already installed; USB-C USB-C cable plug reach",
     "terminal perfboard placement/support; 5V cable polarity/strain relief, 470uF mounting and XIAO external-VBUS isolation during USB programming"
   ],
-  "verification_note": "V7: dimensioned servo underside-of-lug 16.00mm from base with 0.30mm printed axial relief; visual 2.5/4/8mm are estimates only. 2 ear screws are separate from 4 tentative base-to-cradle M2x8 screws. Horn, screws, antenna and hardware fit to be measured after delivery. V8: rear USB-C breakout 49067 integral carrier to base, physically dry fit required; 5V bus separate XIAO and servo power; CC status unknown until inspected.",
+  "verification_note": "Two ear screws distinct from four trial M2x8 base screws;16mm drawing datum plus0.30mm clearance. Actual hardware, smooth horn torque fit, USB face/CC status and antenna clearance unverified. Shared5V bus branches before XIAO; servo never from3V3.",
   "updated_on": "2026-11-22",
   "power_distribution_usb_c_49067": {
     "breakout_ref": "Gotronic 49067",

@@ -1,4 +1,4 @@
-name: CAD - verifier et exporter STEP/STL
+name: Build and validate CAD, firmware and public docs
 
 on:
   pull_request:
@@ -15,25 +15,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Recuperer le depot
+      - name: Check out source
         uses: actions/checkout@v4
-
-      - name: Installer Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Installer CadQuery et Trimesh
+      - name: Install system CAD runtime and pinned tools
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install 'cadquery==2.8.0' 'trimesh==4.11.1'
-
-      - name: Generer les STEP et STL a partir des BREP du depot
+          sudo apt-get update
+          sudo apt-get install -y libgl1
+          python -m pip install -r requirements.txt
+      - name: Check public docs, fragments and data syntax
+        run: |
+          python tools/check_public.py
+          python -m unittest discover -s tools -p 'test_*.py'
+      - name: Generate STEP, STL and four coupons from embedded BREP
         run: |
           python cad/generate_cad.py
           python cad/generate_fit_coupons.py
-
-      - name: Controler l'integrite du modele et des exports
+      - name: Validate geometry, sources and exports
         run: |
           python cad/qa_geometry.py
           python cad/verify_gotronic.py
@@ -42,9 +43,8 @@ jobs:
           python cad/test_component_dimensions_sources.py
           python cad/test_fit_coupons.py
           python cad/test_repo_consistency.py
-
-      - name: Archiver les 16 STEP, 13 STL, 4 coupons et rapports
-        if: always()
+      - name: Upload successful CAD outputs and runtime reports
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: garage-state-clone-cad-step-stl
@@ -54,26 +54,24 @@ jobs:
             cad/coupons/*.stl
             cad/metriques_validation.json
             cad/qa_report_runtime.json
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
 
   firmware:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Recuperer le depot
+      - name: Check out source
         uses: actions/checkout@v4
-      - name: Installer Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Installer PlatformIO
-        run: python -m pip install 'platformio>=6.1,<7'
-      - name: Compiler emetteur LoRa
-        run: pio run -e emetteur
-      - name: Compiler recepteur LoRa
-        run: pio run -e recepteur
-      - name: Archiver les firmwares
+      - name: Install pinned PlatformIO
+        run: python -m pip install 'platformio==6.1.19'
+      - name: Build transmitter and receiver (no hardware upload)
+        run: pio run -e emetteur -e recepteur
+      - name: Upload compiled firmware
         if: success()
         uses: actions/upload-artifact@v4
         with:
