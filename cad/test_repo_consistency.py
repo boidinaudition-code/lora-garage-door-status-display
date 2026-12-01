@@ -215,6 +215,7 @@ assert isinstance(printable_node, ast.Dict)
 assert len(printable_node.keys) == 13
 for key in printable_node.keys:
     assert isinstance(key, ast.Constant)
+    assert isinstance(key.value, str)
     assert key.value in printing, ("Missing printable filename", key.value)
 for pointer in (b["cad"]["technical_dimension_document"],):
     assert (root/pointer).is_file()

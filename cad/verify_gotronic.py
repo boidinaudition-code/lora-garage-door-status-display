@@ -46,7 +46,11 @@ assert bom["cad"]["led_service_envelope_provisional_diameter_length_mm"] == list
 print("JSON / generator: white GTG502WWC dimensioned reference; Whadda WCS101 identity not confirmed; orange LED independent")
 
 links = 0
-for path in sorted(ROOT.rglob("*.md")):
+# Inspect project-owned Markdown only. The documented .venv lives inside ROOT;
+# installed dependency READMEs are not part of this repository's link contract.
+markdown = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
+            *(ROOT / "cad").rglob("*.md")]
+for path in sorted(markdown):
     text = path.read_text()
     assert not re.search(r"rptronics\.fr|lextronic\.fr|304WC2J|LED3OLN", text), path
     for target in re.findall(r"\]\(([^\s)]+)\)", text):
