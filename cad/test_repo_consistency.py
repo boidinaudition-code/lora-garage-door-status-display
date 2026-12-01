@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: CC-BY-SA-4.0
 """V15: cross-check firmware, CAD, BOM, photo facade details and current README.
 
 This test checks repository claims and source constants, NOT actual hardware fit.
@@ -206,7 +207,11 @@ for marker in ("5.1 kΩ", "CC1", "CC2", "100 kΩ", "4.7 kΩ", "680 Ω", "330 Ω"
     assert marker in wiring, marker
 assert "unloaded" in assembly and "no modeled spline" in assembly
 assert "SAS308" in read and "not a safety" in read.lower()
-assert "no project license" in (root/"docs/rights.md").read_text().lower()
+rights = (root/"docs/rights.md").read_text()
+assert "# Licensing" in rights and "CC BY-SA 4.0" in rights and "MIT" in rights
+assert "excluded from both MIT and CC BY-SA 4.0" in rights
+assert "CAD Python is an explicit exception" in rights
+assert (root/"LICENSE").is_file() and (root/"LICENSE-CC-BY-SA-4.0").is_file()
 # Keep documented filenames tied to executable generator, without importing CAD.
 import ast
 module = ast.parse(s)

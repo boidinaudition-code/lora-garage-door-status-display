@@ -4,6 +4,11 @@
   "date": "2026-11-23",
   "source": "Four ZIP archives supplied by the user (third-party models; verify licenses before redistribution)",
   "note": "Original STEP files were owner-supplied. Four losslessly encoded BREP models are committed in cad/refs and automatically decoded. Third-party public redistribution rights remain undocumented; preserve provenance and obtain permission.",
+  "licensing": {
+    "owner_design_metadata": "CC-BY-SA-4.0",
+    "third_party_models": "All four components below remain the property of their respective authors and are excluded from both MIT and CC BY-SA 4.0. Their licenses and redistribution rights are undocumented. This includes decoded copies and third-party geometry in assembly exports; no permission is granted by the project licenses.",
+    "notice": "../../NOTICE.md"
+  },
   "components": [
     {
       "key": "servo",

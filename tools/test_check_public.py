@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -26,6 +29,31 @@ class PublicChecks(unittest.TestCase):
         self.assertIsNotNone(LEAK.search('password="not-a-real-password"'))
         self.assertIsNotNone(LEAK.search('/opt/data/private'))
         self.assertIsNone(LEAK.search('No SSID or cloud token is required.'))
+
+    def test_project_licenses_and_vendor_exclusions(self):
+        root = Path(__file__).resolve().parents[1]
+        mit = (root / 'LICENSE').read_text()
+        self.assertTrue(mit.startswith('MIT License\n\nCopyright (c) 2026 Romain Boidin\n'))
+        self.assertIn('Permission is hereby granted, free of charge', mit)
+        self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', mit)
+        # Pin the complete, unmodified legalcode downloaded from Creative Commons.
+        cc = (root / 'LICENSE-CC-BY-SA-4.0').read_bytes()
+        self.assertEqual(hashlib.sha256(cc).hexdigest(),
+                         '28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5')
+        manifest = json.loads((root / 'cad/vendor_models/manifest.json').read_text())
+        paths = {f'cad/refs/{key}.brep.z.b64' for key in ('servo', 'xiao', 'wio', 'transistor')}
+        self.assertEqual({c['git_geometry_path'] for c in manifest['components']}, paths)
+        exclusion = manifest['licensing']['third_party_models']
+        self.assertIn('excluded from both MIT and CC BY-SA 4.0', exclusion)
+        self.assertIn('redistribution rights are undocumented', exclusion)
+        for document in ('NOTICE.md', 'docs/rights.md'):
+            text = (root / document).read_text()
+            self.assertIn('excluded from both mit and cc by-sa 4.0', text.lower())
+            for path in paths:
+                self.assertIn(path, text)
+        rights = (root / 'docs/rights.md').read_text()
+        self.assertIn('CAD Python is an explicit exception', rights)
+        self.assertIn('GarageStateClone by Romain Boidin', rights)
 
 if __name__ == '__main__':
     unittest.main()

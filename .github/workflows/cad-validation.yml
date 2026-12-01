@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Build and validate CAD, firmware and public docs
 
 on:

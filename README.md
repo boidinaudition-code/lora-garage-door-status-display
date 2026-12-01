@@ -35,7 +35,7 @@ The clip shows **miniature motion and lighting**; it does not prove real-garage 
 
 ## Build your own: the practical path
 
-You need basic soldering/multimeter skills, a 3D printer and slicer, **two** suitable radio-board kits/antennas, a sensor, servo, low-voltage components and a computer with **Python 3.11**, Git and internet access. This is a hands-on prototype, not a solder-free kit. **Read the [rights notice](docs/rights.md) first: no general project reuse license has been granted.**
+You need basic soldering/multimeter skills, a 3D printer and slicer, **two** suitable radio-board kits/antennas, a sensor, servo, low-voltage components and a computer with **Python 3.11**, Git and internet access. This is a hands-on prototype, not a solder-free kit. Read the [licensing scope and third-party exclusions](docs/rights.md) before reuse.
 
 1. **Understand the limits and buy carefully** — [Hardware/BOM](docs/hardware.md), with TX/RX quantities, exact references and unresolved substitutes.
 2. **Generate printable files** — [CAD and printing](docs/printing.md#generate-from-a-clean-checkout): public dependencies, all parts and **four coupons**. No private ZIP or paid CAD application is needed for generation.
@@ -82,4 +82,8 @@ The photographed perfboard mount is handmade, **not an exact representation of t
 
 Start with [symptoms and recovery](docs/operation.md#troubleshooting), [CAD source confidence](docs/printing.md#source-confidence) and [contribution/rights guidance](docs/rights.md). Record actual part variants, measured fit and test results; distinguish numerical checks from hardware evidence.
 
-**Licensing unresolved:** there is no project LICENSE, and redistribution rights for the retained third-party geometry are undocumented. Public readability is not a blanket reuse grant. Vendor provenance is preserved in the [reference manifest](cad/vendor_models/manifest.json); no new license or unsupported “open source” claim is made.
+## License
+
+Copyright (c) 2026 Romain Boidin. **Software: [MIT](LICENSE). Design, documentation and owner media: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0).** CAD Python scripts in `cad/` are design sources under CC BY-SA 4.0, not MIT; the owner's generated STL/STEP parts use the same design license. Suggested credit: “GarageStateClone by Romain Boidin”.
+
+**Four third-party supplier models are excluded from both licenses**; their redistribution rights remain undocumented. Dependencies retain their own licenses. See [Licensing](docs/rights.md), [NOTICE](NOTICE.md) and the [reference manifest](cad/vendor_models/manifest.json) for exact scope and exclusions.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Bounded public-tree checks: local Markdown links/fragments, JSON/SVG, leaks.
 
 Not a security audit, remote URL checker or physical validation. No dependencies.

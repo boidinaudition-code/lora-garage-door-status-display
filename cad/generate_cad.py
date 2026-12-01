@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: CC-BY-SA-4.0
 """GarageStateClone: prototype parametric CAD (units: millimetres).
 
 Use: python generate_cad.py

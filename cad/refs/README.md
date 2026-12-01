@@ -15,4 +15,4 @@ A fresh clone needs no original ZIP. Optional local STEP references take precede
 
 The simplified XIAO STEP uses one analytical envelope preserving the bounding box, not detailed holes/pads/components. It is an import fallback, not a precision footprint. See [CAD validation and Onshape limitations](../../docs/printing.md#cad-checks-versus-physical-checks).
 
-**Third-party redistribution rights are undocumented.** These existing user-provided geometries are not relicensed here; provenance does not establish permission. See [rights](../../docs/rights.md).
+**Third-party redistribution rights are undocumented.** These four models remain the property of their respective authors and are **excluded from both MIT and CC BY-SA 4.0**, including decoded copies and third-party geometry embedded in assembly exports. They are not relicensed here; provenance does not establish permission. This documentation uses CC BY-SA 4.0. See [Licensing](../../docs/rights.md).

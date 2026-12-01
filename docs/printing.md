@@ -95,7 +95,7 @@ Servo drawing datums: official DMS-MG90 oriented XYZ **30 / 12 / 33**, case leng
 - **Identified but not decoded**: Seeed [XIAO DXF archive](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-DXF.zip) and [bottom-pad archive](https://files.seeedstudio.com/wiki/XIAO-BLE/Bottom-pad-positioning.zip). No precision footprint or mounting-hole claim is derived from them.
 - **Owner-supplied drawings** (23 November 2026): servo dimension sheet, orange LED drawing, `Warm white LED.pdf` for **GTG502WWC**, SC02 terminal screenshot. Attachments are not provided as public downloads. GTG502WWC is **not confirmed identical to WCS101**. SC02 two-contact width5.48, depth6.5, housing8.5, pin projection3.5 and pitch2.54 are reference drawing values; distribution mounting is unmodeled.
 - **Owner-supplied horn dimensions** (27 November 2026): smooth Ø4 bore ×3 depth. Splines, torque retention and actual fastener fit **not verified**.
-- **Third-party geometry**: four encoded BREP models with archive/member hashes in the [manifest](../cad/vendor_models/manifest.json); provenance is not a license. Keep references separate from printables.
+- **Licensing**: the owner's CAD Python design sources, geometry data and generated STL/STEP parts use **CC BY-SA 4.0**, not MIT. The **four third-party geometry models are excluded from both MIT and CC BY-SA 4.0**: redistribution rights remain undocumented, including copies embedded in assembly STEP exports. Archive/member hashes are preserved in the [manifest](../cad/vendor_models/manifest.json); provenance is not a license. Keep references separate from printables. See [Licensing](rights.md).
 
 ## CAD checks versus physical checks
 

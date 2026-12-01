@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: CC-BY-SA-4.0
 """Small, OPTIONAL calibration STL parts; NOT part of the 9 printable garage bodies.
 
 Print coupons first on the Bambu P1S at the same material, wall count and

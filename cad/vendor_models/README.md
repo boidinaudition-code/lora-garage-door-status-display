@@ -1,6 +1,6 @@
 # Vendor-model provenance and rights
 
-The [manifest](manifest.json) records original archive/member names, STEP hashes, BREP hashes and design reference information for four user-supplied models: generic MG90-A, XIAO nRF52840, Wio-SX1262 and BC547B. Original creators and public redistribution grants remain **undocumented**. No new license is applied. [Rights notice](../../docs/rights.md).
+The [manifest](manifest.json) records original archive/member names, STEP hashes, BREP hashes and design reference information for four user-supplied models: generic MG90-A, XIAO nRF52840, Wio-SX1262 and BC547B. These models remain the property of their respective authors and are **excluded from both MIT and CC BY-SA 4.0**. Original creators and public redistribution grants remain **undocumented**; no license is applied to these models. The owner's design metadata and this documentation use CC BY-SA 4.0. [Licensing and exclusions](../../docs/rights.md).
 
 The encoded BREP files in [refs](../refs/README.md) are sufficient for fresh-clone generation. The generator requires references; it does not silently produce a complete assembly without them. Original archives are not a public prerequisite or a promised download. `import_vendor_archives.py` is an optional tool for trusted matching archives; verify original hashes before replacing references, and avoid local STEP overrides for the canonical build.
 

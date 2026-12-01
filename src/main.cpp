@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Garage miniature LoRa — prototype 1.0
 // 2 x Seeed XIAO nRF52840 + Wio-SX1262 (SKU 102010710)
 // Programmation PlatformIO : env:emetteur OU env:recepteur.

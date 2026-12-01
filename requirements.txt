@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Validated with CPython 3.11; direct build/QA dependencies.
 cadquery==2.8.0
 trimesh==4.11.1
