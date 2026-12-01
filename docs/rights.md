@@ -22,9 +22,9 @@ The full [CC BY-SA 4.0 legalcode](../LICENSE-CC-BY-SA-4.0) is an unmodified copy
 
 ## Attribution and reuse
 
-For CC BY-SA material, a suggested credit is **“GarageStateClone by Romain Boidin”**, with a link to [this project](https://github.com/boidinaudition-code/GarageStateClone), the copyright notice, a link to [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and an indication of changes. Retain supplied attribution, license and warranty notices. Share adaptations under CC BY-SA 4.0 or a license allowed by its ShareAlike clause; do not imply endorsement. For example:
+For CC BY-SA material, a suggested credit is **“LoRa Garage Door Status Display by Romain Boidin”**, with a link to [this project](https://github.com/boidinaudition-code/lora-garage-door-status-display), the copyright notice, a link to [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and an indication of changes. Retain supplied attribution, license and warranty notices. Share adaptations under CC BY-SA 4.0 or a license allowed by its ShareAlike clause; do not imply endorsement. For example:
 
-> GarageStateClone by Romain Boidin — Copyright (c) 2026 Romain Boidin. CC BY-SA 4.0. Source: https://github.com/boidinaudition-code/GarageStateClone. License: https://creativecommons.org/licenses/by-sa/4.0/. Changes: describe your modifications here. Provided as-is, without warranty.
+> LoRa Garage Door Status Display by Romain Boidin — Copyright (c) 2026 Romain Boidin. CC BY-SA 4.0. Source: https://github.com/boidinaudition-code/lora-garage-door-status-display. License: https://creativecommons.org/licenses/by-sa/4.0/. Changes: describe your modifications here. Provided as-is, without warranty.
 
 For MIT software, retain the copyright and permission notice in copies or substantial portions as required by [LICENSE](../LICENSE). The suggested CC credit is not an extra MIT condition.
 

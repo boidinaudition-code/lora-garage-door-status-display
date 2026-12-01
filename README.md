@@ -47,8 +47,8 @@ You need basic soldering/multimeter skills, a 3D printer and slicer, **two** sui
 ### Quick build check (no hardware needed)
 
 ```sh
-git clone https://github.com/boidinaudition-code/GarageStateClone.git
-cd GarageStateClone
+git clone https://github.com/boidinaudition-code/lora-garage-door-status-display.git
+cd lora-garage-door-status-display
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt

@@ -53,7 +53,7 @@ class PublicChecks(unittest.TestCase):
                 self.assertIn(path, text)
         rights = (root / 'docs/rights.md').read_text()
         self.assertIn('CAD Python is an explicit exception', rights)
-        self.assertIn('GarageStateClone by Romain Boidin', rights)
+        self.assertIn('LoRa Garage Door Status Display by Romain Boidin', rights)
 
 if __name__ == '__main__':
     unittest.main()

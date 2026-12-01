@@ -7,8 +7,8 @@
 Use **CPython 3.11**, a virtual environment and the pinned [requirements](../requirements.txt). On Debian/Ubuntu, install Python 3.11 with its venv support and `libgl1` if your runtime lacks `libGL.so.1`. CAD needs CadQuery 2.8.0 and trimesh 4.11.1; numpy and OpenCascade bindings are installed transitively. No proprietary CAD program, owner ZIP or printer-specific software is required to generate files. Other OS/Python combinations are not established by this guide.
 
 ```sh
-git clone https://github.com/boidinaudition-code/GarageStateClone.git
-cd GarageStateClone
+git clone https://github.com/boidinaudition-code/lora-garage-door-status-display.git
+cd lora-garage-door-status-display
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
